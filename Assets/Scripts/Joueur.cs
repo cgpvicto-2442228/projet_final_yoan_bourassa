@@ -1,3 +1,4 @@
+using SojaExiles;
 using System;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -14,16 +15,15 @@ public class Joueur : MonoBehaviour
     [SerializeField, Tooltip("Angles d'inclinaison limites de la caméra(têtes). Doit être plus petit que le premier angle ou plus grand que le second")]
     private Vector2 limitesInclinaison;
 
-    [SerializeField, Tooltip("Le PlayerInput qui gère les actions de la personne qui joue")]
-    private PlayerInput controles;
-
-    [SerializeField, Tooltip("La caméra(tête) à tourner")]
-    private GameObject tete;
-
     /// <summary>
     /// Le déplacement actuel du joueur.
     /// </summary>
     private Vector2 deplacement;
+
+    /// <summary>
+    /// Alias pour accès rapide au singleton du contrôleur de jeu.
+    /// </summary>
+    private ControleurJeu controleurJeu;
 
     private void Awake()
     {
@@ -33,8 +33,12 @@ public class Joueur : MonoBehaviour
 
     private void Start()
     {
-        controles.actions.FindAction("Deplacement").performed += CommencerDeplacementJoueur;
-        controles.actions.FindAction("Deplacement").canceled += TerminerDeplacementJoueur;
+        controleurJeu = ControleurJeu.Instance;
+
+        InputActionAsset actions = controleurJeu.Controles.actions;
+        actions["Deplacement"].performed += CommencerDeplacementJoueur;
+        actions["Deplacement"].canceled += TerminerDeplacementJoueur;
+        actions["Interagir"].performed += Interagir;
     }
 
     private void Update()
@@ -46,10 +50,12 @@ public class Joueur : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (controles != null && controles.actions != null)
+        if (controleurJeu.Controles != null && controleurJeu.Controles.actions != null)
         {
-            controles.actions.FindAction("Deplacement").performed -= CommencerDeplacementJoueur;
-            controles.actions.FindAction("Deplacement").canceled -= TerminerDeplacementJoueur;
+            InputActionAsset actions = controleurJeu.Controles.actions;
+            actions["Deplacement"].performed -= CommencerDeplacementJoueur;
+            actions["Deplacement"].canceled -= TerminerDeplacementJoueur;
+            actions["Interagir"].performed -= Interagir;
         }
     }
 
@@ -60,7 +66,7 @@ public class Joueur : MonoBehaviour
     /// <param name="contexte">Information du callback de l'action</param>
     private void CommencerDeplacementJoueur(InputAction.CallbackContext contexte)
     {
-            deplacement = vitesseDeplacement * contexte.ReadValue<Vector2>();
+        deplacement = vitesseDeplacement * contexte.ReadValue<Vector2>();
     }
 
     /// <summary>
@@ -95,7 +101,7 @@ public class Joueur : MonoBehaviour
     /// </summary>
     private void TournerJoueur()
     {
-        float mouvementSourisX = controles.actions.FindAction("TournerTete").ReadValue<float>();
+        float mouvementSourisX = controleurJeu.Controles.actions["TournerTete"].ReadValue<float>();
         transform.Rotate(new Vector3(0.0f, mouvementSourisX * sensibilite, 0.0f), Space.World);
     }
     #endregion
@@ -106,14 +112,38 @@ public class Joueur : MonoBehaviour
     /// </summary>
     private void InclinerJoueur()
     {
-        float mouvementSourisY = controles.actions.FindAction("InclinerTete").ReadValue<float>();
+        float mouvementSourisY = controleurJeu.Controles.actions["InclinerTete"].ReadValue<float>();
 
         float ajoutAngle = -mouvementSourisY * sensibilite;
-        float angle = (tete.transform.localEulerAngles.x + ajoutAngle) % 360;
+        float angle = (controleurJeu.CameraPrincipale.transform.localEulerAngles.x + ajoutAngle) % 360;
 
         if (angle < limitesInclinaison.x || angle > limitesInclinaison.y)
         {
-            tete.transform.Rotate(new Vector3(ajoutAngle, 0.0f, 0.0f), Space.Self);
+            controleurJeu.CameraPrincipale.transform.Rotate(new Vector3(ajoutAngle, 0.0f, 0.0f), Space.Self);
+        }
+    }
+    #endregion
+
+    #region Interagir
+    /// <summary>
+    /// Interagir avec les portes
+    /// </summary>
+    private void Interagir(InputAction.CallbackContext contexte)
+    {
+        Vector2 positionSouris = Mouse.current.position.ReadValue();
+        Ray rayon = controleurJeu.CameraPrincipale.ScreenPointToRay(positionSouris);
+
+        if (Physics.Raycast(rayon, out  RaycastHit infoRaycast, Mathf.Infinity))
+        {
+            if (infoRaycast.collider.CompareTag("GrilleFour"))
+            {
+                GameObject grilleFour = infoRaycast.collider.gameObject;
+
+                if (Vector3.Distance(transform.position, grilleFour.transform.position) < 4)
+                {
+                    grilleFour.GetComponent<GrilleFour>().InteragirGrilleFour();
+                }
+            }
         }
     }
     #endregion
