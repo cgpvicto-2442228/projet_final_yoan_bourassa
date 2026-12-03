@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,4 +28,21 @@ public class ControleurJeu : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        // Random.Range provient des notes de cours
+        char[] alphabet = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
+        string codeAlphabet = "";
+
+        for (int i = 0; i < 5; i++)
+        {
+            codeAlphabet += alphabet[UnityEngine.Random.Range(0, alphabet.Length)];
+        }
+
+        Debug.Log("Code Alphabet : " + codeAlphabet);
+
+        int codeNumerique = UnityEngine.Random.Range(0, 10000);
+
+        Debug.Log("Code Numérique : " + codeNumerique);
+    }
 }
