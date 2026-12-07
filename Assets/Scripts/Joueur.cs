@@ -3,6 +3,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class Joueur : MonoBehaviour
 {
@@ -46,6 +47,7 @@ public class Joueur : MonoBehaviour
         DeplacerJoueur();
         TournerJoueur();
         InclinerJoueur();
+        VerifierObjetInteractif();
     }
 
     private void OnDestroy()
@@ -126,12 +128,47 @@ public class Joueur : MonoBehaviour
 
     #region Interagir
     /// <summary>
+    /// Vérifie si l'objet que le joueur regarde est interactif, si oui il change le cercle du centre par un carré.
+    /// comment utilisé le raycast provient des notes de cours.
+    /// </summary>
+    private void VerifierObjetInteractif()
+    {
+        Ray rayon = controleurJeu.CameraPrincipale.ScreenPointToRay(Mouse.current.position.ReadValue());
+
+        if (Physics.Raycast(rayon, out RaycastHit infoRaycast, Mathf.Infinity))
+        {
+            if (infoRaycast.collider.CompareTag("Porte"))
+            {
+                GameObject porte = infoRaycast.collider.gameObject;
+
+                if (Vector3.Distance(transform.position, porte.transform.position) < 4)
+                {
+                    controleurJeu.centre.GetComponent<Image>().sprite = controleurJeu.spriteCentreInteragir;
+                }
+            }
+            else if (infoRaycast.collider.CompareTag("GrilleFour"))
+            {
+                GameObject grilleFour = infoRaycast.collider.gameObject;
+
+                if (Vector3.Distance(transform.position, grilleFour.transform.position) < 4)
+                {
+                    controleurJeu.centre.GetComponent<Image>().sprite = controleurJeu.spriteCentreInteragir;
+                }
+            }
+            else
+            {
+                controleurJeu.centre.GetComponent<Image>().sprite = controleurJeu.spriteCentre;
+            }
+        }
+    }
+
+    /// <summary>
     /// Interagir avec les portes
+    /// comment utilisé le raycast provient des notes de cours.
     /// </summary>
     private void Interagir(InputAction.CallbackContext contexte)
     {
-        Vector2 positionSouris = Mouse.current.position.ReadValue();
-        Ray rayon = controleurJeu.CameraPrincipale.ScreenPointToRay(positionSouris);
+        Ray rayon = controleurJeu.CameraPrincipale.ScreenPointToRay(Mouse.current.position.ReadValue());
 
         if (Physics.Raycast(rayon, out  RaycastHit infoRaycast, Mathf.Infinity))
         {

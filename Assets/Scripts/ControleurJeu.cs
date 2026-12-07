@@ -16,6 +16,15 @@ public class ControleurJeu : MonoBehaviour
     [field: SerializeField, Tooltip("Référence à la caméra principale")]
     public Camera CameraPrincipale { get; private set; }
 
+    [SerializeField]
+    public GameObject centre;
+
+    [SerializeField]
+    public Sprite spriteCentre;
+
+    [SerializeField]
+    public Sprite spriteCentreInteragir;
+
     private void Awake()
     {
         if (Instance == null)

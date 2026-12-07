@@ -1,5 +1,4 @@
 ﻿using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace SojaExiles
@@ -7,14 +6,13 @@ namespace SojaExiles
 {
 	public class opencloseDoor : MonoBehaviour
 	{
-
-		public Animator openandclose;
+        public Animator openandclose;
 		public bool open;
 		public Transform Player;
 
 		void Start()
 		{
-			open = false;
+            open = false;
 		}
 
 		void OnMouseOver()
