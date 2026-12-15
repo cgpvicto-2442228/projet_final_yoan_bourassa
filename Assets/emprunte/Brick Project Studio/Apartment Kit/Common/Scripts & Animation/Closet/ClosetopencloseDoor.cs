@@ -7,13 +7,18 @@ namespace SojaExiles
 {
 	public class ClosetopencloseDoor : MonoBehaviour
 	{
+        /// <summary>
+        /// Alias pour accès rapide au singleton du contrôleur de jeu.
+        /// </summary>
+        private ControleurJeu controleurJeu;
 
-		public Animator Closetopenandclose;
+        public Animator Closetopenandclose;
 		public bool open;
 		public Transform Player;
 
 		void Start()
 		{
+			controleurJeu = ControleurJeu.Instance;
 			open = false;
 		}
 
@@ -23,7 +28,7 @@ namespace SojaExiles
 				if (Player)
 				{
 					float dist = Vector3.Distance(Player.position, transform.position);
-					if (dist < 4)
+					if (dist < 4 && !controleurJeu.enInteraction)
 					{
 						if (open == false)
 						{
@@ -53,7 +58,7 @@ namespace SojaExiles
 
 		IEnumerator opening()
 		{
-			print("you are opening the door");
+			//print("you are opening the door");
 			Closetopenandclose.Play("ClosetOpening");
 			open = true;
 			yield return new WaitForSeconds(.5f);
@@ -61,7 +66,7 @@ namespace SojaExiles
 
 		IEnumerator closing()
 		{
-			print("you are closing the door");
+			//print("you are closing the door");
 			Closetopenandclose.Play("ClosetClosing");
 			open = false;
 			yield return new WaitForSeconds(.5f);

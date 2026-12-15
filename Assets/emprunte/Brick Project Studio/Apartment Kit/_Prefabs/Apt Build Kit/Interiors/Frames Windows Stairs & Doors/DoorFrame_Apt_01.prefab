@@ -332,4 +332,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   openandclose: {fileID: 7296751938604968510}
   open: 0
+  verrouille: 0
+  verrouilleSortie: 0
   Player: {fileID: 0}

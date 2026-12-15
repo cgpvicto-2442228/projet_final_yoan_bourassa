@@ -28,7 +28,7 @@ public class Joueur : MonoBehaviour
 
     private void Awake()
     {
-        // code apris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
+        // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
         Cursor.lockState = CursorLockMode.Locked;
     }
 
@@ -82,10 +82,11 @@ public class Joueur : MonoBehaviour
 
     /// <summary>
     /// Gère le déplacement du joueur en fonction de l'input du joueur.
+    /// Code inspiré des notes de cours.
     /// </summary>
     private void DeplacerJoueur()
     {
-        if (deplacement.sqrMagnitude > 0.0f)
+        if (!controleurJeu.enInteraction && deplacement.sqrMagnitude > 0.0f)
         {
             Vector3 prochainePosition = transform.position +
                 transform.right * deplacement.x * Time.deltaTime +
@@ -100,28 +101,36 @@ public class Joueur : MonoBehaviour
     #region Rotation
     /// <summary>
     /// Gère la rotation du joueur en fonction de l'input du joueur.
+    /// Code inspiré des notes de cours.
     /// </summary>
     private void TournerJoueur()
     {
-        float mouvementSourisX = controleurJeu.Controles.actions["TournerTete"].ReadValue<float>();
-        transform.Rotate(new Vector3(0.0f, mouvementSourisX * sensibilite, 0.0f), Space.World);
+        if (!controleurJeu.enInteraction)
+        {
+            float mouvementSourisX = controleurJeu.Controles.actions["TournerTete"].ReadValue<float>();
+            transform.Rotate(new Vector3(0.0f, mouvementSourisX * sensibilite, 0.0f), Space.World);
+        }
     }
     #endregion
 
     #region Inclinaison
     /// <summary>
     /// Gère la rotation du joueur en fonction de l'input du joueur.
+    /// Code inspiré des notes de cours.
     /// </summary>
     private void InclinerJoueur()
     {
-        float mouvementSourisY = controleurJeu.Controles.actions["InclinerTete"].ReadValue<float>();
-
-        float ajoutAngle = -mouvementSourisY * sensibilite;
-        float angle = (controleurJeu.CameraPrincipale.transform.localEulerAngles.x + ajoutAngle) % 360;
-
-        if (angle < limitesInclinaison.x || angle > limitesInclinaison.y)
+        if (!controleurJeu.enInteraction)
         {
-            controleurJeu.CameraPrincipale.transform.Rotate(new Vector3(ajoutAngle, 0.0f, 0.0f), Space.Self);
+            float mouvementSourisY = controleurJeu.Controles.actions["InclinerTete"].ReadValue<float>();
+
+            float ajoutAngle = -mouvementSourisY * sensibilite;
+            float angle = (controleurJeu.CameraPrincipale.transform.localEulerAngles.x + ajoutAngle) % 360;
+
+            if (angle < limitesInclinaison.x || angle > limitesInclinaison.y)
+            {
+                controleurJeu.CameraPrincipale.transform.Rotate(new Vector3(ajoutAngle, 0.0f, 0.0f), Space.Self);
+            }
         }
     }
     #endregion
@@ -129,7 +138,7 @@ public class Joueur : MonoBehaviour
     #region Interagir
     /// <summary>
     /// Vérifie si l'objet que le joueur regarde est interactif, si oui il change le cercle du centre par un carré.
-    /// comment utilisé le raycast provient des notes de cours.
+    /// Comment utilisé le raycast provient des notes de cours.
     /// </summary>
     private void VerifierObjetInteractif()
     {
@@ -137,20 +146,14 @@ public class Joueur : MonoBehaviour
 
         if (Physics.Raycast(rayon, out RaycastHit infoRaycast, Mathf.Infinity))
         {
-            if (infoRaycast.collider.CompareTag("Porte"))
+            if (infoRaycast.collider.CompareTag("Porte") || 
+                infoRaycast.collider.CompareTag("GrilleFour") ||
+                infoRaycast.collider.CompareTag("Cadenas") ||
+                infoRaycast.collider.CompareTag("PorteCadenas"))
             {
-                GameObject porte = infoRaycast.collider.gameObject;
+                GameObject objet = infoRaycast.collider.gameObject;
 
-                if (Vector3.Distance(transform.position, porte.transform.position) < 4)
-                {
-                    controleurJeu.centre.GetComponent<Image>().sprite = controleurJeu.spriteCentreInteragir;
-                }
-            }
-            else if (infoRaycast.collider.CompareTag("GrilleFour"))
-            {
-                GameObject grilleFour = infoRaycast.collider.gameObject;
-
-                if (Vector3.Distance(transform.position, grilleFour.transform.position) < 4)
+                if (Vector3.Distance(transform.position, objet.transform.position) < 4)
                 {
                     controleurJeu.centre.GetComponent<Image>().sprite = controleurJeu.spriteCentreInteragir;
                 }
@@ -163,14 +166,14 @@ public class Joueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Interagir avec les portes
-    /// comment utilisé le raycast provient des notes de cours.
+    /// Interagir avec les portes.
+    /// Comment utilisé le raycast provient des notes de cours.
     /// </summary>
     private void Interagir(InputAction.CallbackContext contexte)
     {
         Ray rayon = controleurJeu.CameraPrincipale.ScreenPointToRay(Mouse.current.position.ReadValue());
 
-        if (Physics.Raycast(rayon, out  RaycastHit infoRaycast, Mathf.Infinity))
+        if (Physics.Raycast(rayon, out  RaycastHit infoRaycast, Mathf.Infinity) && !controleurJeu.enInteraction)
         {
             if (infoRaycast.collider.CompareTag("GrilleFour"))
             {
@@ -179,6 +182,15 @@ public class Joueur : MonoBehaviour
                 if (Vector3.Distance(transform.position, grilleFour.transform.position) < 4)
                 {
                     grilleFour.GetComponent<GrilleFour>().InteragirGrilleFour();
+                }
+            }
+            else if (infoRaycast.collider.CompareTag("Cadenas"))
+            {
+                GameObject cadenas = infoRaycast.collider.gameObject;
+
+                if (Vector3.Distance(transform.position, cadenas.transform.position) < 4)
+                {
+                    cadenas.GetComponent<Cadenas>().InteragirCadenas();
                 }
             }
         }

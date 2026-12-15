@@ -476,9 +476,11 @@ GameObject:
   m_Component:
   - component: {fileID: 413016382346627187}
   - component: {fileID: 7434866563800086545}
+  - component: {fileID: 2589034314588176202}
+  - component: {fileID: 6816524086933825800}
   m_Layer: 0
   m_Name: Cadenas
-  m_TagString: Untagged
+  m_TagString: Cadenas
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -514,3 +516,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7859362732449086175}
   m_CullTransparentMesh: 1
+--- !u!114 &2589034314588176202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7859362732449086175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d236d11b8607e0844b99f8f5985a982e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cadenas
+  textesChiffresColonne:
+  - textes:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - textes:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - textes:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+  - textes:
+    - {fileID: 0}
+    - {fileID: 0}
+    - {fileID: 0}
+--- !u!65 &6816524086933825800
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7859362732449086175}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12, y: 24, z: 1}
+  m_Center: {x: 5, y: 2.5, z: 0}

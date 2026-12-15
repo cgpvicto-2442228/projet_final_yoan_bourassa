@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SojaExiles
@@ -6,12 +7,20 @@ namespace SojaExiles
 {
 	public class opencloseDoor : MonoBehaviour
 	{
+		/// <summary>
+        /// Alias pour accès rapide au singleton du contrôleur de jeu.
+        /// </summary>
+        private ControleurJeu controleurJeu;
+
         public Animator openandclose;
 		public bool open;
+		public bool verrouille;
+		public bool verrouilleSortie;
 		public Transform Player;
 
-		void Start()
+        void Start()
 		{
+			controleurJeu = ControleurJeu.Instance;
             open = false;
 		}
 
@@ -20,8 +29,16 @@ namespace SojaExiles
 			{
 				if (Player)
 				{
+					if (verrouille)
+					{
+						verrouille = !controleurJeu.cadenasOuvert;
+					}
+					if (verrouilleSortie)
+					{
+						verrouilleSortie = !controleurJeu.fin;
+					}
 					float dist = Vector3.Distance(Player.position, transform.position);
-					if (dist < 4)
+					if (dist < 4 && !verrouille && !verrouilleSortie && !controleurJeu.enInteraction)
 					{
 						if (open == false)
 						{
@@ -51,7 +68,7 @@ namespace SojaExiles
 
 		IEnumerator opening()
 		{
-			print("you are opening the door");
+			//print("you are opening the door");
 			openandclose.Play("Opening");
 			open = true;
 			yield return new WaitForSeconds(.5f);
@@ -59,7 +76,7 @@ namespace SojaExiles
 
 		IEnumerator closing()
 		{
-			print("you are closing the door");
+			//print("you are closing the door");
 			openandclose.Play("Closing");
 			open = false;
 			yield return new WaitForSeconds(.5f);

@@ -25,6 +25,18 @@ public class ControleurJeu : MonoBehaviour
     [SerializeField]
     public Sprite spriteCentreInteragir;
 
+    [SerializeField]
+    public GameObject cadenas;
+
+    [SerializeField]
+    public GameObject cadenas3D;
+
+    public string codeCadenas;
+    public string codeFin;
+    public bool cadenasOuvert = false;
+    public bool fin = false;
+    public bool enInteraction = false;
+
     private void Awake()
     {
         if (Instance == null)
@@ -41,17 +53,19 @@ public class ControleurJeu : MonoBehaviour
     {
         // Random.Range provient des notes de cours
         char[] alphabet = {'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'};
-        string codeAlphabet = "";
 
         for (int i = 0; i < 5; i++)
         {
-            codeAlphabet += alphabet[UnityEngine.Random.Range(0, alphabet.Length)];
+            codeFin += alphabet[UnityEngine.Random.Range(0, alphabet.Length)];
         }
 
-        Debug.Log("Code Alphabet : " + codeAlphabet);
+        Debug.Log("Code Alphabet : " + codeFin);
 
-        int codeNumerique = UnityEngine.Random.Range(0, 10000);
-
-        Debug.Log("Code Numérique : " + codeNumerique);
+        for (int i = 0; i < 4; i++)
+        {
+            codeCadenas += UnityEngine.Random.Range(0, 10).ToString();
+        }
+        
+        Debug.Log("Code Numérique : " + codeCadenas);
     }
 }
