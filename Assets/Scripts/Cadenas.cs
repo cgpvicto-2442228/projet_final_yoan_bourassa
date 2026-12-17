@@ -1,7 +1,10 @@
 using TMPro;
 using UnityEngine;
 
-public class Cadenas : MonoBehaviour
+/// <summary>
+/// Le cadenas.
+/// </summary>
+public class Cadenas : Interactif
 {
     /// <summary>
     /// Alias pour accès rapide au singleton du contrôleur de jeu.
@@ -30,7 +33,10 @@ public class Cadenas : MonoBehaviour
         }
     }
 
-    public void InteragirCadenas()
+    /// <summary>
+    /// Affiche l'interface 2D du cadenas, libère le curseur et bloque les déplacements, la rotation de la caméra et les autres interactions du joueur.
+    /// </summary>
+    public override void Interagir()
     {
         controleurJeu.cadenas.SetActive(true);
         // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
@@ -38,7 +44,11 @@ public class Cadenas : MonoBehaviour
         controleurJeu.enInteraction = true;
     }
 
-    public void FermerCadenas()
+    /// <summary>
+    /// Ferme l'interface 2D du cadenas, reverrouille le curseur et redonne la possibilité au joueur de se déplacer, tourner la caméra et interagir.
+    /// De plus, si le code entré est correct, marque le cadenas comme ouvert et fait disparaître le cadenas 3D ce qui débloque la porte.
+    /// </summary>
+    public void Fermer()
     {
         controleurJeu.cadenas.SetActive(false);
         // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
@@ -53,6 +63,11 @@ public class Cadenas : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Fait baisser de 1 la valeur des chiffres de la colonne du cadenas correspondant au bouton cliqué 
+    /// (0 devient 9) et met à jour l'affichage des textes sur l'interface 2D du cadenas.
+    /// </summary>
+    /// <param name="positionChiffre">Index de la colonne où le bouton a été cliqué.</param>
     public void changerChiffreVersHaut(int positionChiffre)
     {
         if (positionChiffre >= 0 && positionChiffre < 4)
@@ -72,6 +87,11 @@ public class Cadenas : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Fait augmenter de 1 la valeur des chiffres de la colonne du cadenas correspondant au bouton cliqué 
+    /// (9 devient 0) et met à jour l'affichage des textes sur l'interface 2D du cadenas.
+    /// </summary>
+    /// <param name="positionChiffre">Index de la colonne où le bouton a été cliqué.</param>
     public void changerChiffreVersBas(int positionChiffre)
     {
         if (positionChiffre >= 0 && positionChiffre < 4)

@@ -8,6 +8,7 @@ TagManager:
   - Porte
   - Cadenas
   - PorteCadenas
+  - Television
   layers:
   - Default
   - TransparentFX

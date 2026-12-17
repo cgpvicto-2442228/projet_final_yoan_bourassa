@@ -8500,7 +8500,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2100956393}
         m_TargetAssemblyTypeName: Cadenas, Assembly-CSharp
-        m_MethodName: FermerCadenas
+        m_MethodName: Fermer
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

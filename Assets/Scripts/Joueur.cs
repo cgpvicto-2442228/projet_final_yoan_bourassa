@@ -3,6 +3,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SearchService;
 using UnityEngine.UI;
 
 public class Joueur : MonoBehaviour
@@ -138,7 +139,7 @@ public class Joueur : MonoBehaviour
     #region Interagir
     /// <summary>
     /// Vérifie si l'objet que le joueur regarde est interactif, si oui il change le cercle du centre par un carré.
-    /// Comment utilisé le raycast provient des notes de cours.
+    /// La logique du raycast provient des notes de cours.
     /// </summary>
     private void VerifierObjetInteractif()
     {
@@ -146,10 +147,8 @@ public class Joueur : MonoBehaviour
 
         if (Physics.Raycast(rayon, out RaycastHit infoRaycast, Mathf.Infinity))
         {
-            if (infoRaycast.collider.CompareTag("Porte") || 
-                infoRaycast.collider.CompareTag("GrilleFour") ||
-                infoRaycast.collider.CompareTag("Cadenas") ||
-                infoRaycast.collider.CompareTag("PorteCadenas"))
+            string tag = infoRaycast.collider.tag;
+            if (tag == "Porte" || tag == "GrilleFour" || tag == "Cadenas" || tag == "PorteCadenas" || tag == "Television")
             {
                 GameObject objet = infoRaycast.collider.gameObject;
 
@@ -166,8 +165,8 @@ public class Joueur : MonoBehaviour
     }
 
     /// <summary>
-    /// Interagir avec les portes.
-    /// Comment utilisé le raycast provient des notes de cours.
+    /// Interagis avec l'objet sous le curseur s'il est interactif.
+    /// La logique du raycast provient des notes de cours.
     /// </summary>
     private void Interagir(InputAction.CallbackContext contexte)
     {
@@ -175,22 +174,14 @@ public class Joueur : MonoBehaviour
 
         if (Physics.Raycast(rayon, out  RaycastHit infoRaycast, Mathf.Infinity) && !controleurJeu.enInteraction)
         {
-            if (infoRaycast.collider.CompareTag("GrilleFour"))
+            string tag = infoRaycast.collider.tag;
+            if (tag == "GrilleFour" || tag == "Cadenas" || tag == "Television")
             {
-                GameObject grilleFour = infoRaycast.collider.gameObject;
+                GameObject objet = infoRaycast.collider.gameObject;
 
-                if (Vector3.Distance(transform.position, grilleFour.transform.position) < 4)
+                if (Vector3.Distance(transform.position, objet.transform.position) < 4)
                 {
-                    grilleFour.GetComponent<GrilleFour>().InteragirGrilleFour();
-                }
-            }
-            else if (infoRaycast.collider.CompareTag("Cadenas"))
-            {
-                GameObject cadenas = infoRaycast.collider.gameObject;
-
-                if (Vector3.Distance(transform.position, cadenas.transform.position) < 4)
-                {
-                    cadenas.GetComponent<Cadenas>().InteragirCadenas();
+                    objet.GetComponent<Interactif>().Interagir();
                 }
             }
         }

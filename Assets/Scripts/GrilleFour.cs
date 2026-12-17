@@ -2,14 +2,17 @@ using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class GrilleFour : MonoBehaviour
+public class GrilleFour : Interactif
 {
     [SerializeField]
     private Animator EntrerSortirGrilleFour;
 
     private bool sortie = false;
 
-    public void InteragirGrilleFour()
+    /// <summary>
+    /// Fait sortir ou entrer la grille du four.
+    /// </summary>
+    public override void Interagir()
     {
         if (!sortie)
         {
