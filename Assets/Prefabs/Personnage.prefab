@@ -153,7 +153,7 @@ GameObject:
   - component: {fileID: 7455251611747313153}
   m_Layer: 0
   m_Name: Personnage
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -296,5 +296,3 @@ MonoBehaviour:
   vitesseDeplacement: 3
   sensibilite: 0.08
   limitesInclinaison: {x: 80, y: 280}
-  controles: {fileID: 0}
-  tete: {fileID: 3537534304421309990}

@@ -16,13 +16,11 @@ public class GrilleFour : Interactif
     {
         if (!sortie)
         {
-            Debug.Log("Sortir");
             EntrerSortirGrilleFour.SetBool("GrilleFourSortie", true);
             sortie = true;
         }
         else
         {
-            Debug.Log("Entrer");
             EntrerSortirGrilleFour.SetBool("GrilleFourSortie", false);
             sortie = false;
         }

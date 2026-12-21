@@ -34,6 +34,8 @@ public class ControleurJeu : MonoBehaviour
 
     public GameObject parametres;
 
+    public GameObject fenetreFin;
+
     public GameObject indice;
 
     public GameObject cadenas;

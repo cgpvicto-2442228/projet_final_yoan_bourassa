@@ -5,11 +5,29 @@ public class QuizcodeFinal : MonoBehaviour
 {
     [SerializeField]
     private TMP_InputField codeInput;
+
+    [SerializeField]
+    private TMP_Text texteQuestion;
     private ControleurJeu controleurJeu;
 
     private void OnEnable()
     {
         controleurJeu = ControleurJeu.Instance;
+        codeInput.onValueChanged.AddListener(AuChangement);
+    }
+
+    private void OnDisable()
+    {
+        codeInput.onValueChanged.RemoveListener(AuChangement);
+    }
+
+    private void AuChangement(string texte)
+    {
+        if (texteQuestion.text != "Entrez le code final")
+        {
+            texteQuestion.text = "Entrez le code final";
+            texteQuestion.color = Color.white;
+        }
     }
 
     public void ValiderCodeFinal()
@@ -17,10 +35,13 @@ public class QuizcodeFinal : MonoBehaviour
         if (controleurJeu.codeFinal == codeInput.text.ToUpper())
         {
             controleurJeu.InformerFin();
+            texteQuestion.text = "Bonne réponse!";
+            texteQuestion.color = Color.green;
         }
         else
         {
-            
+            texteQuestion.text = "Mauvaise réponse!";
+            texteQuestion.color = Color.red;
         }
     }
 }
