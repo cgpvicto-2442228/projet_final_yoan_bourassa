@@ -93,10 +93,11 @@ public class ControleurJeu : MonoBehaviour
         
         Debug.Log("Code Numérique : " + codeCadenas);
 
-        foreach (TMP_Text indiceCode in indicesCode)
-        {
-            indiceCode.text = "_ _ " + codeCadenas[2] + " " + codeCadenas[3];
-        }
+        indicesCode[0].text = "_ _ " + codeCadenas[2] + " " + codeCadenas[3];
+        indicesCode[1].text = codeFinal[0] + " _ _ _ _";
+        indicesCode[2].text = "_ " + codeFinal[1] + " _ _ " + codeFinal[4];
+        indicesCode[3].text = "_ _ " + codeFinal[2] + " _ _";
+        indicesCode[4].text = "_ _ _ " + codeFinal[3] + " _";
     }
 
     /// <summary>

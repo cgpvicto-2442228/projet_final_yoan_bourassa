@@ -7,13 +7,16 @@ namespace SojaExiles
 {
 	public class opencloseDoor1 : MonoBehaviour
 	{
-
 		public Animator openandclose1;
 		public bool open;
 		public Transform Player;
 
-		void Start()
+        private ControleurJeu controleurJeu;
+
+
+        void Start()
 		{
+			controleurJeu = ControleurJeu.Instance;
 			open = false;
 		}
 
@@ -23,7 +26,7 @@ namespace SojaExiles
 				if (Player)
 				{
 					float dist = Vector3.Distance(Player.position, transform.position);
-					if (dist < 15)
+					if (dist < 4 && !controleurJeu.enInteraction)
 					{
 						if (open == false)
 						{
@@ -53,7 +56,6 @@ namespace SojaExiles
 
 		IEnumerator opening()
 		{
-			print("you are opening the door");
 			openandclose1.Play("Opening 1");
 			open = true;
 			yield return new WaitForSeconds(.5f);
@@ -61,7 +63,6 @@ namespace SojaExiles
 
 		IEnumerator closing()
 		{
-			print("you are closing the door");
 			openandclose1.Play("Closing 1");
 			open = false;
 			yield return new WaitForSeconds(.5f);

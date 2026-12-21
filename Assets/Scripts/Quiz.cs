@@ -29,7 +29,7 @@ public class Quiz : MonoBehaviour
         new [] { "Que voit-on sur le cadre composé de 3 panneaux dans la petite chambre?", "Une plage avec des palmiers", "Une forêt en montagne", "Un désert de nuit", "Une ville sous la pluie", "Une plage avec des palmiers" },
         new [] { "Quel est le nom de la ville dans la chambre à deux lits?", "Shanghai", "Tokyo", "Singapour", "Hong Kong", "Shanghai" },
         new [] { "Quel paysage montre le cadre carré près du lampadaire?", "Un coucher de soleil sur l'eau", "Une cascade", "Des montagnes enneigées", "Une ruelle pavée", "Un coucher de soleil sur l'eau" },
-        new [] { "Dans le couloir, de quelle couleur sont les lumières sur le tableau?", "Rouges et jaunes", "Bleues et violettes", "Vertes et turquoise", "Grises et noires", "Rouges et jaunes" }
+        new [] { "Dans la salle à manger, de quelle couleur sont les lumières sur le tableau?", "Rouges et jaunes", "Bleues et violettes", "Vertes et turquoise", "Grises et noires", "Rouges et jaunes" }
     };
 
     private string[] codeNumerique;

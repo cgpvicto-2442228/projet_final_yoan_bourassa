@@ -200,7 +200,8 @@ public class Joueur : MonoBehaviour
     /// </summary>
     private void Parametres(InputAction.CallbackContext contexte)
     {
-        OuvrirParametres();
+        if (!controleurJeu.enInteraction)
+            OuvrirParametres();
     }
 
     /// <summary>

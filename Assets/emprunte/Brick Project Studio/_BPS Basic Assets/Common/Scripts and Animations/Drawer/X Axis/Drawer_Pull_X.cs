@@ -13,8 +13,11 @@ namespace SojaExiles
 		public bool open;
 		public Transform Player;
 
+		private ControleurJeu controleurJeu;
+
 		void Start()
 		{
+			controleurJeu = ControleurJeu.Instance;
 			open = false;
 		}
 
@@ -24,9 +27,8 @@ namespace SojaExiles
 				if (Player)
 				{
 					float dist = Vector3.Distance(Player.position, transform.position);
-					if (dist < 10)
+					if (dist < 4 && !controleurJeu.enInteraction)
 					{
-						print("object name");
 						if (open == false)
 						{
 							if (Input.GetMouseButtonDown(0))
@@ -55,7 +57,6 @@ namespace SojaExiles
 
 		IEnumerator opening()
 		{
-			print("you are opening the door");
 			pull_01.Play("openpull_01");
 			open = true;
 			yield return new WaitForSeconds(.5f);
@@ -63,7 +64,6 @@ namespace SojaExiles
 
 		IEnumerator closing()
 		{
-			print("you are closing the door");
 			pull_01.Play("closepush_01");
 			open = false;
 			yield return new WaitForSeconds(.5f);

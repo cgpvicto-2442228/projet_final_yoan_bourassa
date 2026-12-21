@@ -1949,7 +1949,7 @@ GameObject:
   - component: {fileID: 1133900639}
   m_Layer: 0
   m_Name: Door.Fridge.L
-  m_TagString: Untagged
+  m_TagString: Porte
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2085,6 +2085,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   openandclose: {fileID: 1133900640}
   open: 0
+  verrouille: 0
+  verrouilleSortie: 0
   Player: {fileID: 0}
 --- !u!1 &5546461896257945204
 GameObject:
@@ -3204,7 +3206,7 @@ GameObject:
   - component: {fileID: 217220885}
   m_Layer: 0
   m_Name: Door.Fridge.R
-  m_TagString: Untagged
+  m_TagString: Porte
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3445,7 +3447,7 @@ GameObject:
   - component: {fileID: 7499448721086782842}
   m_Layer: 0
   m_Name: Drawer_Script
-  m_TagString: Untagged
+  m_TagString: Porte
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
