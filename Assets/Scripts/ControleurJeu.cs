@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,19 +17,16 @@ public class ControleurJeu : MonoBehaviour
     [field: SerializeField, Tooltip("Référence à la caméra principale")]
     public Camera CameraPrincipale { get; private set; }
 
-    [SerializeField]
     public GameObject centre;
 
-    [SerializeField]
     public Sprite spriteCentre;
 
-    [SerializeField]
     public Sprite spriteCentreInteragir;
 
-    [SerializeField]
+    public GameObject quiz;
+
     public GameObject cadenas;
 
-    [SerializeField]
     public GameObject cadenas3D;
 
     public string codeCadenas;
@@ -36,6 +34,8 @@ public class ControleurJeu : MonoBehaviour
     public bool cadenasOuvert = false;
     public bool fin = false;
     public bool enInteraction = false;
+
+    public bool finClignotementLumiere = false;
 
     private void Awake()
     {
@@ -67,5 +67,41 @@ public class ControleurJeu : MonoBehaviour
         }
         
         Debug.Log("Code Numérique : " + codeCadenas);
+    }
+
+    public Coroutine LancerClignotementLumiere(GameObject[] globes, Light lumiere, Color couleur)
+    {
+        return StartCoroutine(Lumiere(globes, lumiere, couleur));
+    }
+
+    private IEnumerator Lumiere(GameObject[] globes, Light lumiere, Color couleur)
+    {
+        lumiere.intensity = 0;
+        lumiere.color = couleur;
+
+        for (int i = 0; i < 5; i++)
+        {
+            yield return new WaitForSeconds(0.5f);
+            lumiere.intensity = 10;
+
+            LumiereGlobes(globes, couleur == Color.red ? couleur * 20 : couleur * 1.5f);
+            yield return new WaitForSeconds(0.5f);
+            lumiere.intensity = 0;
+            LumiereGlobes(globes, Color.black);
+        }
+
+        lumiere.intensity = 1;
+        lumiere.color = Color.white;
+        LumiereGlobes(globes, Color.white);
+        finClignotementLumiere = true;
+    }
+
+    private void LumiereGlobes(GameObject[] globes, Color couleur)
+    {
+        foreach (GameObject globe in globes)
+        {
+            // setColor provenant de https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/material/setcolor
+            globe.GetComponent<MeshRenderer>().material.SetColor("_EmissionColor", couleur);
+        }
     }
 }

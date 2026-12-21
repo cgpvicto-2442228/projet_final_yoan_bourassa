@@ -68,7 +68,7 @@ public class Cadenas : Interactif
     /// (0 devient 9) et met à jour l'affichage des textes sur l'interface 2D du cadenas.
     /// </summary>
     /// <param name="positionChiffre">Index de la colonne où le bouton a été cliqué.</param>
-    public void changerChiffreVersHaut(int positionChiffre)
+    public void ChangerChiffreVersHaut(int positionChiffre)
     {
         if (positionChiffre >= 0 && positionChiffre < 4)
         {
@@ -92,7 +92,7 @@ public class Cadenas : Interactif
     /// (9 devient 0) et met à jour l'affichage des textes sur l'interface 2D du cadenas.
     /// </summary>
     /// <param name="positionChiffre">Index de la colonne où le bouton a été cliqué.</param>
-    public void changerChiffreVersBas(int positionChiffre)
+    public void ChangerChiffreVersBas(int positionChiffre)
     {
         if (positionChiffre >= 0 && positionChiffre < 4)
         {

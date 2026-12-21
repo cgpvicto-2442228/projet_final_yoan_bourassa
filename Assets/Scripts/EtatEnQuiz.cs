@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -5,13 +6,20 @@ using UnityEngine;
 /// </summary>
 public class EtatEnQuiz : EtatTelevision
 {
+    private ControleurJeu controleurJeu;
+
     /// <summary>
     /// Effectue des traitements pour que la télévision soit en quiz.
     /// </summary>
     /// <param name="television">La télévision qui est en quiz.</param>
     public override void OnEntrer(Television television)
     {
-        television.GetComponent<MeshRenderer>().material = television.materials[1];
+        controleurJeu = ControleurJeu.Instance;
+
+        controleurJeu.quiz.SetActive(true);
+        // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
+        Cursor.lockState = CursorLockMode.None;
+        controleurJeu.enInteraction = true;
     }
 
     /// <summary>
@@ -25,7 +33,7 @@ public class EtatEnQuiz : EtatTelevision
         {
             television.changerEtat = false;
 
-            return new EtatEteinte();
+            return new EtatAllume();
         }
 
         return this;
@@ -37,6 +45,9 @@ public class EtatEnQuiz : EtatTelevision
     /// <param name="television"></param>
     public override void OnSortir(Television television)
     {
-
+        controleurJeu.quiz.SetActive(false);
+        // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
+        Cursor.lockState = CursorLockMode.Locked;
+        controleurJeu.enInteraction = false;
     }
 }
