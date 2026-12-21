@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -17,18 +19,20 @@ public class Quiz : MonoBehaviour
     [SerializeField]
     private TMP_Text texteNumeroQuestion;
 
-    private string[,] question = new string[2, 6];
+    private string[,] question = new string[4, 6];
     private string[] question1 = { "Qu'y a-t-il dans le four?", "Pâté", "Tarte", "Pizza", "Lasagne", "Tarte" };
-    private string[,] questionHasard =
-    {
-        { "Combien y a-t-il de girafe sur les cadres?", "1", "2", "3", "4", "2" },
-        { "Combien de tête d'antilopes sont visibles sur les cadres?", "5", "6", "7", "8", "8" },
-        { "Combien de panneaux forme le cadre du coucher de soleil près du jeu d'échec?", "3", "4", "5", "6", "5" },
-        { "Que voit-on sur le cadre composé de 3 panneaux dans la petite chambre?", "Une plage avec des palmiers", "Une forêt en montagne", "Un désert de nuit", "Une ville sous la pluie", "Une plage avec des palmiers" },
-        { "Quel est le nom de la ville dans la chambre à deux lits?", "Shanghai", "Tokyo", "Singapour", "Hong Kong", "Shanghai" },
-        { "Quel paysage montre le cadre carré près du lampadaire?", "Un coucher de soleil sur l'eau", "Une cascade", "Des montagnes enneigées", "Une ruelle pavée", "Un coucher de soleil sur l'eau" },
-        { "Dans le couloir, de quelle couleur sont surtout les lumières sur le tableau?", "Rouges et jaunes", "Bleues et violettes", "Vertes et turquoise", "Grises et noires", "Rouges et jaunes" }
+    private List<string[]> questionHasard = new List<string[]>
+    { 
+        new [] { "Combien y a-t-il de girafe sur les cadres?", "1", "2", "3", "4", "2" },
+        new [] { "Combien de tête d'antilopes sont visibles sur les cadres?", "5", "6", "7", "8", "8" },
+        new [] { "Combien de panneaux forme le cadre du coucher de soleil près du jeu d'échec?", "3", "4", "5", "6", "5" },
+        new [] { "Que voit-on sur le cadre composé de 3 panneaux dans la petite chambre?", "Une plage avec des palmiers", "Une forêt en montagne", "Un désert de nuit", "Une ville sous la pluie", "Une plage avec des palmiers" },
+        new [] { "Quel est le nom de la ville dans la chambre à deux lits?", "Shanghai", "Tokyo", "Singapour", "Hong Kong", "Shanghai" },
+        new [] { "Quel paysage montre le cadre carré près du lampadaire?", "Un coucher de soleil sur l'eau", "Une cascade", "Des montagnes enneigées", "Une ruelle pavée", "Un coucher de soleil sur l'eau" },
+        new [] { "Dans le couloir, de quelle couleur sont les lumières sur le tableau?", "Rouges et jaunes", "Bleues et violettes", "Vertes et turquoise", "Grises et noires", "Rouges et jaunes" }
     };
+
+    private string[] codeNumerique;
 
     private int indexQuestionActuelle = 0;
 
@@ -38,16 +42,26 @@ public class Quiz : MonoBehaviour
 
     private void Start()
     {
+        codeNumerique = new string[] { controleurJeu.codeCadenas[0].ToString() + " " + controleurJeu.codeCadenas[1].ToString() + " _ _", "", "", "", "", null};
+
         for (int i = 0; i < question.GetLength(1); i++)
         {
             question[0, i] = question1[i];
         }
 
-        int indexQuestionHasard = UnityEngine.Random.Range(0, questionHasard.GetLength(0));
-
-        for (int i = 0; i < questionHasard.GetLength(1); i++)
+        for (int j = 1; j < 3; j++)
         {
-            question[1, i] = questionHasard[indexQuestionHasard, i];
+            int indexQuestionHasard = UnityEngine.Random.Range(0, questionHasard.Count);
+            for (int i = 0; i < question.GetLength(1); i++)
+            {
+                question[j, i] = questionHasard.ElementAt(indexQuestionHasard)[i];
+            }
+            questionHasard.RemoveAt(indexQuestionHasard);
+        }
+
+        for (int i = 0; i < question.GetLength(1); i++)
+        {
+            question[3, i] = codeNumerique[i];
         }
 
         AfficherQuestion();
@@ -61,9 +75,8 @@ public class Quiz : MonoBehaviour
 
     private IEnumerator ChangerQuestion()
     {
-        
         yield return new WaitUntil(() => controleurJeu.finClignotementLumiere == true);
-        if (bonneReponse && indexQuestionActuelle < 1)
+        if (bonneReponse && indexQuestionActuelle < 3)
         {
             if (int.TryParse(texteNumeroQuestion.text, out int numeroQuestion))
             {

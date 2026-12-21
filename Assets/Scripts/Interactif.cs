@@ -8,5 +8,11 @@ public abstract class Interactif : MonoBehaviour
     /// <summary>
     /// L'action qui va arriver lorsqu'on va interagir avec l'objet.
     /// </summary>
-    public abstract void Interagir();
+    public virtual void Interagir() { }
+
+    /// <summary>
+    /// L'action qui va arriver lorsqu'on va interagir avec l'objet.
+    /// </summary>
+    /// <param name="texte">Pour avoir un texte (indice)</param>
+    public virtual void Interagir(string texte) { }
 }

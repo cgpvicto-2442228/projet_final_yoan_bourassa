@@ -4,11 +4,10 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - GrilleFour
   - Porte
-  - Cadenas
   - PorteCadenas
-  - Television
+  - Interactif
+  - Indice
   layers:
   - Default
   - TransparentFX

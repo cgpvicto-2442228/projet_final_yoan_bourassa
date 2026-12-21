@@ -1,5 +1,6 @@
 using SojaExiles;
 using System;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -53,7 +54,7 @@ public class Joueur : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (controleurJeu.Controles != null && controleurJeu.Controles.actions != null)
+        if (controleurJeu != null && controleurJeu.Controles != null && controleurJeu.Controles.actions != null)
         {
             InputActionAsset actions = controleurJeu.Controles.actions;
             actions["Deplacement"].performed -= CommencerDeplacementJoueur;
@@ -148,7 +149,7 @@ public class Joueur : MonoBehaviour
         if (Physics.Raycast(rayon, out RaycastHit infoRaycast, Mathf.Infinity))
         {
             string tag = infoRaycast.collider.tag;
-            if (tag == "Porte" || tag == "GrilleFour" || tag == "Cadenas" || tag == "PorteCadenas" || tag == "Television")
+            if (tag == "Porte" || tag == "PorteCadenas" || tag == "Interactif" || tag == "Indice")
             {
                 GameObject objet = infoRaycast.collider.gameObject;
 
@@ -175,13 +176,20 @@ public class Joueur : MonoBehaviour
         if (Physics.Raycast(rayon, out  RaycastHit infoRaycast, Mathf.Infinity) && !controleurJeu.enInteraction)
         {
             string tag = infoRaycast.collider.tag;
-            if (tag == "GrilleFour" || tag == "Cadenas" || tag == "Television")
+            if (tag == "Interactif" || tag == "Indice")
             {
                 GameObject objet = infoRaycast.collider.gameObject;
 
                 if (Vector3.Distance(transform.position, objet.transform.position) < 4)
                 {
-                    objet.GetComponent<Interactif>().Interagir();
+                    if (tag == "Indice")
+                    {
+                        objet.GetComponent<Interactif>().Interagir(objet.GetComponentInChildren<TMP_Text>().text);
+                    }
+                    else
+                    {
+                        objet.GetComponent<Interactif>().Interagir();
+                    }
                 }
             }
         }

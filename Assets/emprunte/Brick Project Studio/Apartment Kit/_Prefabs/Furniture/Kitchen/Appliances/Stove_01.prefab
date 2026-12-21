@@ -439,7 +439,7 @@ GameObject:
   - component: {fileID: 2773825316375596433}
   m_Layer: 0
   m_Name: Oven_Grate_01
-  m_TagString: GrilleFour
+  m_TagString: Interactif
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -589,7 +589,7 @@ GameObject:
   - component: {fileID: 5790565463408432644}
   m_Layer: 0
   m_Name: Oven_Grate_02
-  m_TagString: GrilleFour
+  m_TagString: Interactif
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

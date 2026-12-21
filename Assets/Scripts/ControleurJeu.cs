@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,9 +26,13 @@ public class ControleurJeu : MonoBehaviour
 
     public GameObject quiz;
 
+    public GameObject indice;
+
     public GameObject cadenas;
 
     public GameObject cadenas3D;
+
+    public TMP_Text[] indicesCode;
 
     public string codeCadenas;
     public string codeFin;
@@ -67,6 +72,11 @@ public class ControleurJeu : MonoBehaviour
         }
         
         Debug.Log("Code Numérique : " + codeCadenas);
+
+        foreach (TMP_Text indiceCode in indicesCode)
+        {
+            indiceCode.text = "_ _ " + codeCadenas[2] + " " + codeCadenas[3];
+        }
     }
 
     public Coroutine LancerClignotementLumiere(GameObject[] globes, Light lumiere, Color couleur)
