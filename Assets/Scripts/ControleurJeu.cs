@@ -32,6 +32,8 @@ public class ControleurJeu : MonoBehaviour
 
     public GameObject quizcodeFinal;
 
+    public GameObject parametres;
+
     public GameObject indice;
 
     public GameObject cadenas;

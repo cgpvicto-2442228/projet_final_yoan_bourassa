@@ -28,12 +28,6 @@ public class Joueur : MonoBehaviour
     /// </summary>
     private ControleurJeu controleurJeu;
 
-    private void Awake()
-    {
-        // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
-        Cursor.lockState = CursorLockMode.Locked;
-    }
-
     private void Start()
     {
         controleurJeu = ControleurJeu.Instance;
@@ -42,6 +36,9 @@ public class Joueur : MonoBehaviour
         actions["Deplacement"].performed += CommencerDeplacementJoueur;
         actions["Deplacement"].canceled += TerminerDeplacementJoueur;
         actions["Interagir"].performed += Interagir;
+        actions["Parametres"].performed += Parametres;
+
+        OuvrirParametres();
     }
 
     private void Update()
@@ -60,6 +57,7 @@ public class Joueur : MonoBehaviour
             actions["Deplacement"].performed -= CommencerDeplacementJoueur;
             actions["Deplacement"].canceled -= TerminerDeplacementJoueur;
             actions["Interagir"].performed -= Interagir;
+            actions["Parametres"].performed -= Parametres;
         }
     }
 
@@ -193,6 +191,27 @@ public class Joueur : MonoBehaviour
                 }
             }
         }
+    }
+    #endregion
+
+    #region Paramètres
+    /// <summary>
+    /// Appelle OuvrirParametres.
+    /// </summary>
+    private void Parametres(InputAction.CallbackContext contexte)
+    {
+        OuvrirParametres();
+    }
+
+    /// <summary>
+    /// Affiche l'interface 2D des paramètres, libère le curseur et bloque les déplacements, la rotation de la caméra et les autres interactions du joueur.
+    /// </summary>
+    private void OuvrirParametres()
+    {
+        controleurJeu.parametres.SetActive(true);
+        // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
+        Cursor.lockState = CursorLockMode.None;
+        controleurJeu.enInteraction = true;
     }
     #endregion
 }
