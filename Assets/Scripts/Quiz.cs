@@ -73,6 +73,10 @@ public class Quiz : MonoBehaviour
         StartCoroutine(ChangerQuestion());
     }
 
+    /// <summary>
+    /// Change la question si la réponse est bonne et met le texte en blanc et affiche la question.
+    /// </summary>
+    /// <returns></returns>
     private IEnumerator ChangerQuestion()
     {
         yield return new WaitUntil(() => controleurJeu.finClignotementLumiere == true);
@@ -92,6 +96,9 @@ public class Quiz : MonoBehaviour
         controleurJeu.finClignotementLumiere = false;
     }
 
+    /// <summary>
+    /// Affiche la question actuelle
+    /// </summary>
     private void AfficherQuestion()
     {
         for (int i = 0; i < texteQuestion.Length; i++)
@@ -100,7 +107,10 @@ public class Quiz : MonoBehaviour
         }
     }
 
-    
+    /// <summary>
+    /// Si la réponse est bonne, appelle la méthode BonneReponse, sinon appelle la méthode MauvaiseReponse.
+    /// </summary>
+    /// <param name="numeroChoix"></param>
     public void ReponseQuestion(int numeroChoix)
     {
         if (question[indexQuestionActuelle, numeroChoix] == question[indexQuestionActuelle, question.GetLength(1) - 1])
@@ -113,6 +123,10 @@ public class Quiz : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Change la couleur du texte pour "Bonne réponse!" en vert. 
+    /// Appelle une méthode pour faire clignoter les lumières en vert et une autre pour réafficher la question.
+    /// </summary>
     private void BonneReponse()
     {
         Color couleur = Color.green;
@@ -127,6 +141,10 @@ public class Quiz : MonoBehaviour
         StartCoroutine(ChangerQuestion());
     }
 
+    /// <summary>
+    /// Change la couleur du texte pour "Mauvaise réponse!" en rouge. 
+    /// Appelle une méthode pour faire clignoter les lumières en rouge et une autre pour réafficher la question.
+    /// </summary>
     private void MauvaiseReponse()
     {
         Color couleur = Color.red;

@@ -58,7 +58,7 @@ public class Cadenas : Interactif
         string code = chiffres[1, 0].ToString() + chiffres[1, 1].ToString() + chiffres[1, 2].ToString() + chiffres[1, 3].ToString();
         if (controleurJeu.codeCadenas == code)
         {
-            controleurJeu.cadenasOuvert = true;
+            controleurJeu.InformerCadenasOuvert();
             controleurJeu.cadenas3D.SetActive(false);
         }
     }

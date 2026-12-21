@@ -12,6 +12,10 @@ public class ControleurJeu : MonoBehaviour
     /// </summary>
     public static ControleurJeu Instance { get; private set; }
 
+    public event Action OuvrirCadenas;
+
+    public event Action FinJeu;
+
     [field: SerializeField, Tooltip("Référence au PlayerInput pour gérer les entrées")]
     public PlayerInput Controles { get; private set; }
 
@@ -26,6 +30,8 @@ public class ControleurJeu : MonoBehaviour
 
     public GameObject quiz;
 
+    public GameObject quizcodeFinal;
+
     public GameObject indice;
 
     public GameObject cadenas;
@@ -35,7 +41,7 @@ public class ControleurJeu : MonoBehaviour
     public TMP_Text[] indicesCode;
 
     public string codeCadenas;
-    public string codeFin;
+    public string codeFinal;
     public bool cadenasOuvert = false;
     public bool fin = false;
     public bool enInteraction = false;
@@ -54,6 +60,18 @@ public class ControleurJeu : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        OuvrirCadenas += QuizcodeFinal;
+        FinJeu += Fin;
+    }
+
+    private void OnDisable()
+    {
+        OuvrirCadenas -= QuizcodeFinal;
+        FinJeu -= Fin;
+    }
+
     private void Start()
     {
         // Random.Range provient des notes de cours
@@ -61,10 +79,10 @@ public class ControleurJeu : MonoBehaviour
 
         for (int i = 0; i < 5; i++)
         {
-            codeFin += alphabet[UnityEngine.Random.Range(0, alphabet.Length)];
+            codeFinal += alphabet[UnityEngine.Random.Range(0, alphabet.Length)];
         }
 
-        Debug.Log("Code Alphabet : " + codeFin);
+        Debug.Log("Code Alphabet : " + codeFinal);
 
         for (int i = 0; i < 4; i++)
         {
@@ -79,11 +97,58 @@ public class ControleurJeu : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Change le bool cadenasOuvert pour qu'on puisse maintenant ouvrir le quiz du code final.
+    /// </summary>
+    public void QuizcodeFinal()
+    {
+        cadenasOuvert = true;
+    }
+
+    /// <summary>
+    /// Informe que le cadenas est ouvert.
+    /// </summary>
+    public void InformerCadenasOuvert()
+    {
+        OuvrirCadenas.Invoke();
+    }
+
+    /// <summary>
+    /// Change le bool fin pour finir le jeu.
+    /// </summary>
+    public void Fin()
+    {
+        fin = true;
+        Debug.Log("Fin");
+    }
+
+    /// <summary>
+    /// Informe que le jeu est finit.
+    /// </summary>
+    public void InformerFin()
+    {
+        FinJeu.Invoke();
+    }
+
+    /// <summary>
+    /// Lance la coroutine du clignotement des lumières.
+    /// </summary>
+    /// <param name="globes">Le GameObject de globes à faire clignoter.</param>
+    /// <param name="lumiere">La lumière à faire clignoter.</param>
+    /// <param name="couleur">La couleur à mettre aux globes et à la lumière.</param>
+    /// <returns></returns>
     public Coroutine LancerClignotementLumiere(GameObject[] globes, Light lumiere, Color couleur)
     {
         return StartCoroutine(Lumiere(globes, lumiere, couleur));
     }
 
+    /// <summary>
+    /// Fait clignoter la lumières et les globes de la couleur demandée.
+    /// </summary>
+    /// <param name="globes">Le GameObject de globes à faire clignoter.</param>
+    /// <param name="lumiere">La lumière à faire clignoter.</param>
+    /// <param name="couleur">La couleur à mettre aux globes et à la lumière.</param>
+    /// <returns></returns>
     private IEnumerator Lumiere(GameObject[] globes, Light lumiere, Color couleur)
     {
         lumiere.intensity = 0;
@@ -106,6 +171,11 @@ public class ControleurJeu : MonoBehaviour
         finClignotementLumiere = true;
     }
 
+    /// <summary>
+    /// Change la couleur des globes.
+    /// </summary>
+    /// <param name="globes">Le GameObject de globes à faire clignoter.</param>
+    /// <param name="couleur">La couleur à mettre aux globes et à la lumière.</param>
     private void LumiereGlobes(GameObject[] globes, Color couleur)
     {
         foreach (GameObject globe in globes)

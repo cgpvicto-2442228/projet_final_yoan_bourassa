@@ -37,6 +37,9 @@ public class Television : Interactif
         }
     }
 
+    /// <summary>
+    /// Change l'état de la télévision.
+    /// </summary>
     public override void Interagir()
     {
         changerEtat = true;

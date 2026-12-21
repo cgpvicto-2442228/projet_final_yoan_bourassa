@@ -12,6 +12,10 @@ public class Indice : Interactif
         controleurJeu = ControleurJeu.Instance;
     }
 
+    /// <summary>
+    /// Affiche le message de l'indice sur un image 2D
+    /// </summary>
+    /// <param name="texte"></param>
     public override void Interagir(string texte)
     {
         controleurJeu.indice.SetActive(true);
@@ -21,6 +25,9 @@ public class Indice : Interactif
         texteIndice.text = texte;
     }
 
+    /// <summary>
+    /// Ferme l'indice 2D
+    /// </summary>
     public void Fermer()
     {
         controleurJeu.indice.SetActive(false);

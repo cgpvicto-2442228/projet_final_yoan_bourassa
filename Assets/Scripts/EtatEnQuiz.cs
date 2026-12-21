@@ -16,7 +16,14 @@ public class EtatEnQuiz : EtatTelevision
     {
         controleurJeu = ControleurJeu.Instance;
 
-        controleurJeu.quiz.SetActive(true);
+        if (!controleurJeu.cadenasOuvert)
+        {
+            controleurJeu.quiz.SetActive(true);
+        }
+        else
+        {
+            controleurJeu.quizcodeFinal.SetActive(true);
+        }
         // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
         Cursor.lockState = CursorLockMode.None;
         controleurJeu.enInteraction = true;
@@ -45,7 +52,14 @@ public class EtatEnQuiz : EtatTelevision
     /// <param name="television"></param>
     public override void OnSortir(Television television)
     {
-        controleurJeu.quiz.SetActive(false);
+        if (!controleurJeu.cadenasOuvert)
+        {
+            controleurJeu.quiz.SetActive(false);
+        }
+        else
+        {
+            controleurJeu.quizcodeFinal.SetActive(false);
+        }
         // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
         Cursor.lockState = CursorLockMode.Locked;
         controleurJeu.enInteraction = false;
