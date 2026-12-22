@@ -2,7 +2,9 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 // Provient des notes de cours.
 public class ControleurJeu : MonoBehaviour
@@ -28,6 +30,10 @@ public class ControleurJeu : MonoBehaviour
 
     public Sprite spriteCentreInteragir;
 
+    public Sprite imageParametresAvecSon;
+
+    public Sprite imageParametresSansSon;
+
     public GameObject quiz;
 
     public GameObject quizcodeFinal;
@@ -49,8 +55,13 @@ public class ControleurJeu : MonoBehaviour
     public bool cadenasOuvert = false;
     public bool fin = false;
     public bool enInteraction = false;
+    public bool lumierePasEnClignotement = true;
 
-    public bool finClignotementLumiere = false;
+    public AudioSource musiqueFond;
+    public AudioSource effetSonore;
+    public AudioClip musiqueFin;
+    public AudioClip bonneReponse;
+    public AudioClip mauvaiseReponse;
 
     private void Awake()
     {
@@ -124,7 +135,8 @@ public class ControleurJeu : MonoBehaviour
     public void Fin()
     {
         fin = true;
-        Debug.Log("Fin");
+        musiqueFond.generator = musiqueFin;
+        musiqueFond.Play();
     }
 
     /// <summary>
@@ -173,7 +185,7 @@ public class ControleurJeu : MonoBehaviour
         lumiere.intensity = 1;
         lumiere.color = Color.white;
         LumiereGlobes(globes, Color.white);
-        finClignotementLumiere = true;
+        lumierePasEnClignotement = true;
     }
 
     /// <summary>

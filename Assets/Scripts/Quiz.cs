@@ -79,7 +79,7 @@ public class Quiz : MonoBehaviour
     /// <returns></returns>
     private IEnumerator ChangerQuestion()
     {
-        yield return new WaitUntil(() => controleurJeu.finClignotementLumiere == true);
+        yield return new WaitUntil(() => controleurJeu.lumierePasEnClignotement == true);
         if (bonneReponse && indexQuestionActuelle < 3)
         {
             if (int.TryParse(texteNumeroQuestion.text, out int numeroQuestion))
@@ -93,7 +93,7 @@ public class Quiz : MonoBehaviour
 
         AfficherQuestion();
 
-        controleurJeu.finClignotementLumiere = false;
+        controleurJeu.lumierePasEnClignotement = true;
     }
 
     /// <summary>
@@ -113,13 +113,16 @@ public class Quiz : MonoBehaviour
     /// <param name="numeroChoix"></param>
     public void ReponseQuestion(int numeroChoix)
     {
-        if (question[indexQuestionActuelle, numeroChoix] == question[indexQuestionActuelle, question.GetLength(1) - 1])
+        if (controleurJeu.lumierePasEnClignotement == true && indexQuestionActuelle < 3)
         {
-            BonneReponse();
-        }
-        else
-        {
-            MauvaiseReponse();
+            if (question[indexQuestionActuelle, numeroChoix] == question[indexQuestionActuelle, question.GetLength(1) - 1])
+            {
+                BonneReponse();
+            }
+            else
+            {
+                MauvaiseReponse();
+            }
         }
     }
 
@@ -129,11 +132,14 @@ public class Quiz : MonoBehaviour
     /// </summary>
     private void BonneReponse()
     {
+        controleurJeu.effetSonore.generator = controleurJeu.bonneReponse;
+        controleurJeu.effetSonore.Play();
+
         Color couleur = Color.green;
         texteQuestion[0].color = couleur;
         texteQuestion[0].text = "Bonne réponse!";
 
-        controleurJeu.finClignotementLumiere = false;
+        controleurJeu.lumierePasEnClignotement = false;
         controleurJeu.LancerClignotementLumiere(globesSalon, lumiereSalon.GetComponent<Light>(), couleur);
 
         bonneReponse = true;
@@ -147,10 +153,14 @@ public class Quiz : MonoBehaviour
     /// </summary>
     private void MauvaiseReponse()
     {
+        controleurJeu.effetSonore.generator = controleurJeu.mauvaiseReponse;
+        controleurJeu.effetSonore.Play();
+
         Color couleur = Color.red;
         texteQuestion[0].color = couleur;
         texteQuestion[0].text = "Mauvaise réponse!";
 
+        controleurJeu.lumierePasEnClignotement = false;
         controleurJeu.LancerClignotementLumiere(globesSalon, lumiereSalon.GetComponent<Light>(), couleur);
 
         bonneReponse = false;
