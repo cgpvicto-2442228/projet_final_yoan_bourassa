@@ -22,7 +22,7 @@ public class Parametres : MonoBehaviour
     }
 
     /// <summary>
-    /// Bascule le volume du son entre 0 et 0.3
+    /// Bascule le volume du son.
     /// </summary>
     public void Son()
     {

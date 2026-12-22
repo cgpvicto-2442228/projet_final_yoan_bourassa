@@ -56,6 +56,7 @@ public class ControleurJeu : MonoBehaviour
     public bool fin = false;
     public bool enInteraction = false;
     public bool lumierePasEnClignotement = true;
+    public bool enValidationQuestion = false;
 
     public AudioSource musiqueFond;
     public AudioSource effetSonore;

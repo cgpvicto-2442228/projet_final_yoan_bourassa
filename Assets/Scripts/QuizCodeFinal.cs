@@ -21,6 +21,9 @@ public class QuizcodeFinal : MonoBehaviour
         codeInput.onValueChanged.RemoveListener(AuChangement);
     }
 
+    /// <summary>
+    /// Quand le code final entrez change, réaffiche le message de base en blanc.
+    /// </summary>
     private void AuChangement(string texte)
     {
         if (texteQuestion.text != "Entrez le code final")
@@ -30,6 +33,9 @@ public class QuizcodeFinal : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Vérifie si le code est bon et affiche le message correspondant.
+    /// </summary>
     public void ValiderCodeFinal()
     {
         if (controleurJeu.codeFinal == codeInput.text.ToUpper())

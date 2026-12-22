@@ -79,7 +79,7 @@ public class Quiz : MonoBehaviour
     /// <returns></returns>
     private IEnumerator ChangerQuestion()
     {
-        yield return new WaitUntil(() => controleurJeu.lumierePasEnClignotement == true);
+        yield return new WaitUntil(() => controleurJeu.lumierePasEnClignotement && controleurJeu.enValidationQuestion);
         if (bonneReponse && indexQuestionActuelle < 3)
         {
             if (int.TryParse(texteNumeroQuestion.text, out int numeroQuestion))
@@ -93,7 +93,7 @@ public class Quiz : MonoBehaviour
 
         AfficherQuestion();
 
-        controleurJeu.lumierePasEnClignotement = true;
+        controleurJeu.enValidationQuestion = false;
     }
 
     /// <summary>
@@ -113,7 +113,7 @@ public class Quiz : MonoBehaviour
     /// <param name="numeroChoix"></param>
     public void ReponseQuestion(int numeroChoix)
     {
-        if (controleurJeu.lumierePasEnClignotement == true && indexQuestionActuelle < 3)
+        if (controleurJeu.enValidationQuestion == false && indexQuestionActuelle < 3)
         {
             if (question[indexQuestionActuelle, numeroChoix] == question[indexQuestionActuelle, question.GetLength(1) - 1])
             {
@@ -132,6 +132,7 @@ public class Quiz : MonoBehaviour
     /// </summary>
     private void BonneReponse()
     {
+        controleurJeu.enValidationQuestion = true;
         controleurJeu.effetSonore.generator = controleurJeu.bonneReponse;
         controleurJeu.effetSonore.Play();
 
@@ -153,6 +154,7 @@ public class Quiz : MonoBehaviour
     /// </summary>
     private void MauvaiseReponse()
     {
+        controleurJeu.enValidationQuestion = true;
         controleurJeu.effetSonore.generator = controleurJeu.mauvaiseReponse;
         controleurJeu.effetSonore.Play();
 
