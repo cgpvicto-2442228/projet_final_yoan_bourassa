@@ -98,15 +98,11 @@ public class ControleurJeu : MonoBehaviour
             codeFinal += alphabet[UnityEngine.Random.Range(0, alphabet.Length)];
         }
 
-        Debug.Log("Code Alphabet : " + codeFinal);
-
         for (int i = 0; i < 4; i++)
         {
             codeCadenas += UnityEngine.Random.Range(0, 10).ToString();
         }
         
-        Debug.Log("Code Numérique : " + codeCadenas);
-
         indicesCode[0].text = "_ _ " + codeCadenas[2] + " " + codeCadenas[3];
         indicesCode[1].text = codeFinal[0] + " _ _ _ _";
         indicesCode[2].text = "_ " + codeFinal[1] + " _ _ " + codeFinal[4];

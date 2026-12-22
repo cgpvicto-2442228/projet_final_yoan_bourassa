@@ -13,7 +13,6 @@ public class Fin : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Joueur mur blanc");
             controleurJeu.fenetreFin.SetActive(true);
             // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
             Cursor.lockState = CursorLockMode.None;

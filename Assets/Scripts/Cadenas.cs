@@ -54,7 +54,6 @@ public class Cadenas : Interactif
         // code appris grâce à la documentation d'unity https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/cursor/lockstate
         Cursor.lockState = CursorLockMode.Locked;
         controleurJeu.enInteraction = false;
-        Debug.Log(chiffres[1, 0] + " " + chiffres[1, 1] + " " + chiffres[1, 2] + " " + chiffres[1, 3]);
         string code = chiffres[1, 0].ToString() + chiffres[1, 1].ToString() + chiffres[1, 2].ToString() + chiffres[1, 3].ToString();
         if (controleurJeu.codeCadenas == code)
         {
